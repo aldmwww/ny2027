@@ -763,7 +763,8 @@
     }
 
     renderMemberInputs();
-    // =========================================================================
+  </script>
+  // =========================================================================
     // BINTANG JATUH RANDOM DI LATAR BELAKANG AURORA
     // =========================================================================
     (function initRandomShootingStars() {
@@ -780,12 +781,12 @@
         const star = document.createElement("span");
         star.className = "ny-shooting-star";
 
-        const startX = Math.random() * 85; // % lebar layar
-        const startY = Math.random() * 48; // % bagian atas layar
-        const angle = 24 + Math.random() * 18; // sudut jatuh 24° - 42°
-        const length = 80 + Math.random() * 90; // panjang ekor bintang
-        const travelX = 180 + Math.random() * 220; // jarak luncur
-        const duration = 0.95 + Math.random() * 0.85; // durasi jatuh
+        const startX = Math.random() * 82;
+        const startY = Math.random() * 45;
+        const angle = 24 + Math.random() * 18;
+        const length = 85 + Math.random() * 95;
+        const travelX = 190 + Math.random() * 230;
+        const duration = 0.95 + Math.random() * 0.8;
 
         star.style.left = `${startX}%`;
         star.style.top = `${startY}%`;
@@ -800,10 +801,9 @@
         }, duration * 1000 + 250);
       }
 
-      // Munculkan 1 bintang pertama cepat, lalu terus acak setiap ~1,4 - 3,6 detik
       spawnShootingStar();
       function scheduleNext() {
-        const nextDelay = 1400 + Math.random() * 2200;
+        const nextDelay = 1200 + Math.random() * 1800;
         setTimeout(() => {
           spawnShootingStar();
           scheduleNext();
@@ -811,6 +811,5 @@
       }
       scheduleNext();
     })();
-  </script>
 </body>
 </html>
