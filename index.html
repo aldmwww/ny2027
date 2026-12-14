@@ -764,8 +764,8 @@
 
     renderMemberInputs();
 
-    // =========================================================================
-    // BINTANG JATUH RANDOM DI LATAR BELAKANG AURORA
+// =========================================================================
+    // BINTANG JATUH RANDOM DI LATAR BELAKANG AURORA (LEBIH SERING)
     // =========================================================================
     (function initRandomShootingStars() {
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -781,12 +781,12 @@
         const star = document.createElement("span");
         star.className = "ny-shooting-star";
 
-        const startX = Math.random() * 82;
-        const startY = Math.random() * 45;
-        const angle = 24 + Math.random() * 18;
+        const startX = Math.random() * 84;
+        const startY = Math.random() * 52;
+        const angle = 22 + Math.random() * 20;
         const length = 85 + Math.random() * 95;
         const travelX = 190 + Math.random() * 230;
-        const duration = 0.95 + Math.random() * 0.8;
+        const duration = 0.85 + Math.random() * 0.75;
 
         star.style.left = `${startX}%`;
         star.style.top = `${startY}%`;
@@ -801,9 +801,13 @@
         }, duration * 1000 + 250);
       }
 
+      // Munculkan 2 bintang awal agar langsung terasa suasananya
       spawnShootingStar();
+      setTimeout(spawnShootingStar, 320);
+
       function scheduleNext() {
-        const nextDelay = 1200 + Math.random() * 1800;
+        // Jeda lebih cepat: sekitar 0,65 - 1,5 detik
+        const nextDelay = 650 + Math.random() * 850;
         setTimeout(() => {
           spawnShootingStar();
           scheduleNext();
