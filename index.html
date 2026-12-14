@@ -13,13 +13,13 @@
     <!-- Header -->
     <header class="text-center mb-8">
       <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-2">
-        01 Jan 2027 • 00:01 Auto-Unlock
+        Unlock Your Wish(es) at 01 Jan 2027 • 00:01
       </p>
       <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">
         NY2027 Secret Wishes
       </h1>
       <p class="text-slate-400 text-sm mt-2 max-w-2xl mx-auto">
-        Tulis wish rahasia buat satu sirkel tahun baruan kamu. Penyelenggara bikin room dan token 4 angka, peserta masuk lalu kirim wish per orang—semua pesan baru terbuka otomatis jam <strong>00:01 tanggal 01/01/2027</strong> waktu penyelenggara.
+        Tulis wish rahasia buat satu sirkel tahun baruan kamu. Penyelenggara bikin room dan token 4 angka, peserta masuk lalu kirim wish per orang. Semua wish kamu akan terbuka otomatis jam <strong>00:01 tanggal 01/01/2027</strong> waktu penyelenggara.
       </p>
     </header>
 
@@ -27,7 +27,7 @@
     <div class="grid grid-cols-2 gap-2 bg-slate-900 p-1.5 rounded-xl border border-slate-800 mb-6">
       <button id="tab-participant" onclick="switchMode('participant')"
         class="py-2.5 px-4 rounded-lg text-sm font-medium bg-amber-500 text-slate-950 transition">
-        Mode Peserta
+        Peserta
       </button>
       <button id="tab-host" onclick="switchMode('host')"
         class="py-2.5 px-4 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition">
@@ -105,7 +105,7 @@
       <!-- Langkah 1: Input Token -->
       <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4">
         <div class="flex flex-col sm:flex-row gap-3">
-          <input id="join-token" type="text" maxlength="4" placeholder="Masukkan 4 angka token (contoh: 3748)"
+          <input id="join-token" type="text" maxlength="4" placeholder="Masukkan 4 angka token dari Penyelenggara kamu!"
             class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-4 py-2.5 text-sm font-mono tracking-widest uppercase focus:outline-none focus:border-amber-400" />
           <button onclick="loadRoom()"
             class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition">
