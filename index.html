@@ -116,7 +116,7 @@
 
       <!-- Area Room Aktif -->
       <div id="active-room" class="hidden space-y-6">
-        <!-- Langkah 2: Tabel / Daftar Peserta (Klik Nama Sendiri & Klik Nama untuk Lihat Wish) -->
+        <!-- Langkah 2: Tabel / Daftar Peserta -->
         <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -151,15 +151,22 @@
           <div id="per-person-cards" class="grid sm:grid-cols-2 gap-4"></div>
         </div>
 
-        <!-- Langkah 4: Tampilan Wish Sesuai Nama yang Dipilih -->
+        <!-- Langkah 4: Tampilan Wish Sesuai Nama yang Dipilih + Tombol Refresh -->
         <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-lg font-semibold">Kotak Wish Terpilih</h2>
               <p id="selected-member-wish-subtitle" class="text-xs text-slate-400 mt-0.5"></p>
             </div>
-            <span id="unlock-status-badge" class="text-xs px-3 py-1 rounded-full bg-slate-800 text-amber-300"></span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="unlock-status-badge" class="text-xs px-3 py-1 rounded-full bg-slate-800 text-amber-300"></span>
+              <button id="refresh-wishes-btn" type="button" onclick="manualRefreshWishes()"
+                class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-100 transition">
+                ↻ Refresh Wish
+              </button>
+            </div>
           </div>
+          <p id="refresh-feedback" class="text-xs text-slate-400 min-h-[1rem]"></p>
           <div id="selected-member-wish-panel" class="p-4 rounded-xl bg-slate-950 border border-slate-800"></div>
         </div>
       </div>
@@ -333,6 +340,7 @@
       statusEl.textContent = `Terhubung ke party milik ${room.host_name} (${room.members.length} orang).`;
       document.getElementById("active-room").classList.remove("hidden");
       document.getElementById("badge-token").textContent = `TOKEN: ${room.token}`;
+      document.getElementById("refresh-feedback").textContent = "";
 
       await refreshWishData();
       renderAllParticipantView();
@@ -348,37 +356,62 @@
         unlockedWishesByMember[m] = [];
       });
 
+      // Ambil jumlah wish per penerima via RPC aman (tidak membuka isi wish sebelum unlock_at)
+      const { data: countsData, error: countsError } = await supabaseClient
+        .rpc("get_room_wish_counts", { p_token: currentRoom.token });
+
+      if (!countsError && Array.isArray(countsData)) {
+        countsData.forEach((row) => {
+          if (wishCountsByMember[row.recipient_name] !== undefined) {
+            wishCountsByMember[row.recipient_name] = Number(row.wish_count) || 0;
+          }
+        });
+      }
+
+      // Cek apakah waktu sekarang sudah melewati unlock_at room
       const isUnlocked = new Date() >= new Date(currentRoom.unlock_at);
 
       if (isUnlocked) {
-        const { data } = await supabaseClient
+        const { data: wishRows } = await supabaseClient
           .from("wishes")
           .select("*")
           .eq("room_token", currentRoom.token)
           .order("created_at", { ascending: true });
 
-        (data || []).forEach((w) => {
-          if (wishCountsByMember[w.recipient_name] !== undefined) {
-            wishCountsByMember[w.recipient_name] += 1;
+        (wishRows || []).forEach((w) => {
+          if (unlockedWishesByMember[w.recipient_name] !== undefined) {
             unlockedWishesByMember[w.recipient_name].push(w);
           }
         });
-      } else {
-        // Jika belum unlock, coba ambil jumlah baris per penerima jika policy mengizinkan,
-        // atau fallback ke 0 bila RLS membatasi SELECT sebelum unlock_at.
-        const { data, error } = await supabaseClient
-          .from("wishes")
-          .select("recipient_name")
-          .eq("room_token", currentRoom.token);
-
-        if (!error && Array.isArray(data)) {
-          data.forEach((row) => {
-            if (wishCountsByMember[row.recipient_name] !== undefined) {
-              wishCountsByMember[row.recipient_name] += 1;
-            }
-          });
-        }
       }
+    }
+
+    async function manualRefreshWishes() {
+      if (!currentRoom || !supabaseClient) return;
+      const btn = document.getElementById("refresh-wishes-btn");
+      const feedbackEl = document.getElementById("refresh-feedback");
+
+      btn.disabled = true;
+      btn.textContent = "↻ Memuat...";
+      feedbackEl.textContent = "Mengecek jumlah & status wish terbaru...";
+
+      await refreshWishData();
+      renderRoster();
+      renderSelectedMemberWishPanel();
+
+      const nowTime = new Date().toLocaleTimeString("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+      });
+      const isUnlocked = new Date() >= new Date(currentRoom.unlock_at);
+
+      feedbackEl.textContent = isUnlocked
+        ? `Diperbarui pukul ${nowTime} — wish sudah terbuka dan menampilkan data terbaru.`
+        : `Diperbarui pukul ${nowTime} — jumlah wish sudah disinkronkan (isi tetap terkunci s.d. 01/01/2027 00:01).`;
+
+      btn.disabled = false;
+      btn.textContent = "↻ Refresh Wish";
     }
 
     function selectIdentityAndView(name) {
@@ -422,9 +455,7 @@
 
           const countText = isUnlocked
             ? `${count} wish`
-            : count > 0
-              ? `${count} wish terkumpul (terkunci)`
-              : "Terkunci sampai 00:01";
+            : `${count} wish terkumpul`;
 
           return `
             <div class="p-3.5 rounded-xl border transition ${
@@ -575,7 +606,9 @@
       const wishes = unlockedWishesByMember[targetName] || [];
 
       document.getElementById("selected-member-wish-subtitle").textContent =
-        `Menampilkan wish untuk ${targetName} (${count} wish)`;
+        isUnlocked
+          ? `Menampilkan wish untuk ${targetName} (${count} wish)`
+          : `${targetName} memiliki ${count} wish terkumpul`;
 
       const badgeEl = document.getElementById("unlock-status-badge");
       badgeEl.textContent = isUnlocked
@@ -588,10 +621,10 @@
         panelEl.innerHTML = `
           <div class="space-y-1">
             <p class="text-sm font-medium text-amber-300">
-              ${escapeHtml(targetName)} memiliki ${count} wish masuk
+              ${escapeHtml(targetName)} memiliki ${count} wish terkumpul
             </p>
             <p class="text-xs text-slate-400">
-              Isi pesan masih dirahasiakan dan akan otomatis terbuka pada 01/01/2027 jam 00:01 (${escapeHtml(currentRoom.timezone)}).
+              Isi pesan masih dirahasiakan dan akan otomatis terbuka pada 01/01/2027 jam 00:01 (${escapeHtml(currentRoom.timezone)}). Klik <strong>Refresh Wish</strong> untuk memperbarui jumlah atau mengecek status buka.
             </p>
           </div>
         `;
