@@ -8,20 +8,20 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body class="ny-party-bg bg-slate-950 text-slate-100 min-h-screen antialiased">  
+<body class="ny-party-bg bg-slate-950 text-slate-100 min-h-screen antialiased">
   <div class="max-w-4xl mx-auto px-4 py-10">
     <!-- Header -->
-<header class="text-center mb-8">
-  <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-2">
-    01 Jan 2027 • 00:01 Auto-Unlock
-  </p>
-  <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">
-    NY2027 Secret Wishes
-  </h1>
-  <p class="text-slate-400 text-sm mt-2 max-w-2xl mx-auto">
-    Ruang ucapan &amp; harapan tahun baru rahasia khusus satu party. Penyelenggara membuat room &amp; token 4 digit, peserta masuk lalu kirim wish anonim per orang—semua pesan tetap rahasia dan otomatis terbuka pukul <strong>00:01 tanggal 01/01/2027</strong> sesuai zona waktu penyelenggara.
-  </p>
-</header>
+    <header class="text-center mb-8">
+      <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-2">
+        01 Jan 2027 • 00:01 Auto-Unlock
+      </p>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">
+        NY2027 Secret Wishes
+      </h1>
+      <p class="text-slate-400 text-sm mt-2 max-w-2xl mx-auto">
+        Tulis wish rahasia buat satu sirkel tahun baruan kamu. Penyelenggara bikin room dan token 4 angka, peserta masuk lalu kirim wish per orang—semua pesan baru terbuka otomatis jam <strong>00:01 tanggal 01/01/2027</strong> waktu penyelenggara.
+      </p>
+    </header>
 
     <!-- Mode Switcher -->
     <div class="grid grid-cols-2 gap-2 bg-slate-900 p-1.5 rounded-xl border border-slate-800 mb-6">
@@ -37,33 +37,33 @@
 
     <!-- Config Supabase Note -->
     <div id="config-alert" class="hidden mb-6 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm">
-      Masukkan <strong>Supabase URL</strong> dan <strong>Anon Key</strong> di bagian konfigurasi kode ini agar bisa terhubung ke database.
+      Konfigurasi Supabase belum lengkap. Pastikan <strong>SUPABASE_URL</strong> dan <strong>SUPABASE_ANON_KEY</strong> sudah terisi.
     </div>
 
     <!-- ==================== MODE PENYELENGGARA ==================== -->
     <section id="view-host" class="hidden space-y-6 bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
       <div>
-        <h2 class="text-lg font-semibold text-amber-400">Buat Room Party Baru</h2>
+        <h2 class="text-lg font-semibold text-amber-400">Bikin Room Party Baru</h2>
         <p class="text-xs text-slate-400 mt-1">
-          Nama penyelenggara otomatis masuk ke urutan #1, lalu token 4 digit unik akan dibuatkan oleh sistem.
+          Kamu otomatis masuk di urutan #1. Atur nama anggota, pilih zona waktu, lalu bikin token 4 angka buat dibagikan ke peserta.
         </p>
       </div>
 
       <div class="grid sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs text-slate-300 mb-1.5">Nama Penyelenggara (Urutan #1)</label>
+          <label class="block text-xs text-slate-300 mb-1.5">Nama Kamu (Penyelenggara #1)</label>
           <input id="host-name" type="text" placeholder="Contoh: Asep"
             class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2 text-sm focus:outline-none focus:border-amber-400" />
         </div>
         <div>
-          <label class="block text-xs text-slate-300 mb-1.5">Jumlah Orang Termasuk Penyelenggara</label>
+          <label class="block text-xs text-slate-300 mb-1.5">Jumlah Orang (Termasuk Kamu)</label>
           <input id="participant-count" type="number" min="2" max="50" value="4" onchange="renderMemberInputs()"
             class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2 text-sm focus:outline-none focus:border-amber-400" />
         </div>
       </div>
 
       <div>
-        <label class="block text-xs text-slate-300 mb-1.5">Zona Waktu Penyelenggara (Unlock 01/01/2027 00:01)</label>
+        <label class="block text-xs text-slate-300 mb-1.5">Zona Waktu Kamu (Buka 01/01/2027 jam 00:01)</label>
         <select id="host-timezone"
           class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2 text-sm focus:outline-none focus:border-amber-400">
           <option value="Asia/Jakarta">WIB (Asia/Jakarta — UTC+7)</option>
@@ -79,12 +79,12 @@
 
       <button onclick="createRoom()"
         class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition">
-        Generate Token 4 Digit &amp; Buat Room
+        Bikin Room &amp; Token 4 Angka
       </button>
 
       <!-- Hasil Token + Tombol Copy -->
       <div id="created-room-box" class="hidden p-5 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-center space-y-3">
-        <p class="text-xs uppercase tracking-wider text-emerald-300">Room Berhasil Dibuat</p>
+        <p class="text-xs uppercase tracking-wider text-emerald-300">Room Sudah Jadi</p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
           <p id="generated-token" class="text-4xl font-mono font-bold tracking-[0.25em] text-white"></p>
           <button id="copy-token-btn" type="button" onclick="copyGeneratedToken()"
@@ -95,7 +95,7 @@
         <p id="copy-token-hint" class="text-xs text-emerald-300/90 min-h-[1rem]"></p>
         <p id="generated-unlock-info" class="text-xs text-slate-300"></p>
         <p class="text-xs text-emerald-200/80">
-          Bagikan token 4 angka ini ke peserta party!
+          Bagikan token 4 angka ini ke peserta party kamu!
         </p>
       </div>
     </section>
@@ -105,7 +105,7 @@
       <!-- Langkah 1: Input Token -->
       <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4">
         <div class="flex flex-col sm:flex-row gap-3">
-          <input id="join-token" type="text" maxlength="4" placeholder="Masukkan 4 digit token (cth: 3748)"
+          <input id="join-token" type="text" maxlength="4" placeholder="Masukkan 4 angka token (contoh: 3748)"
             class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-4 py-2.5 text-sm font-mono tracking-widest uppercase focus:outline-none focus:border-amber-400" />
           <button onclick="loadRoom()"
             class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition">
@@ -118,7 +118,7 @@
       <!-- Area Room Aktif -->
       <div id="active-room" class="hidden space-y-6">
         <!-- Countdown Menuju 01/01/2027 00:01 -->
-        <div id="countdown-box" class="bg-gradient-to-r from-amber-500/10 via-slate-900 to-amber-500/10 border border-amber-400/30 rounded-2xl p-5 text-center space-y-3">
+        <div id="countdown-box" class="ny-countdown-glow bg-gradient-to-r from-amber-500/10 via-slate-900 to-amber-500/10 border border-amber-400/30 rounded-2xl p-5 text-center space-y-3">
           <div class="space-y-1">
             <p class="text-[11px] uppercase tracking-widest text-amber-400 font-semibold">
               Countdown Auto-Unlock 2027
@@ -148,17 +148,17 @@
           </div>
 
           <p id="countdown-unlocked-banner" class="hidden text-sm font-semibold text-emerald-300">
-            Waktu 01/01/2027 00:01 sudah tiba! Semua wish di room ini sudah terbuka.
+            Waktunya sudah tiba! Semua wish di room ini sekarang sudah bisa dibaca.
           </p>
         </div>
 
-        <!-- Langkah 2: Tabel / Daftar Peserta -->
+        <!-- Langkah 2: Daftar Peserta -->
         <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-lg font-semibold text-amber-400">Daftar Peserta Party</h2>
               <p class="text-xs text-slate-400 mt-0.5">
-                1) Klik <strong>namamu sendiri</strong> sebagai identitas pengirim. 2) Klik nama siapa saja untuk melihat wish miliknya.
+                1) Klik <strong>nama kamu</strong> buat nulis wish. 2) Klik nama siapa saja buat melihat kotak wish-nya.
               </p>
             </div>
             <span id="badge-token" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 text-slate-300"></span>
@@ -176,12 +176,12 @@
           </div>
         </div>
 
-        <!-- Langkah 3: Kolom Wish Terpisah per Orang -->
+        <!-- Langkah 3: Kolom Wish per Orang -->
         <div id="per-person-compose-box" class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4">
           <div>
             <h2 class="text-lg font-semibold">Kolom Wish per Orang</h2>
             <p id="compose-instruction" class="text-xs text-slate-400 mt-1">
-              Klik namamu dulu pada daftar peserta di atas untuk membuka kolom wish masing-masing orang.
+              Klik tombol <strong>Ini Nama Saya</strong> di daftar peserta dulu buat membuka kolom wish tiap orang.
             </p>
           </div>
           <div id="per-person-cards" class="grid sm:grid-cols-2 gap-4"></div>
@@ -258,9 +258,9 @@
       for (let i = 0; i < count; i++) {
         const div = document.createElement("div");
         div.className = "flex items-center gap-2";
-        const label = i === 0 ? "Penyelenggara (#1)" : `Peserta #${i + 1}`;
+        const label = i === 0 ? "Kamu (#1)" : `Peserta #${i + 1}`;
         div.innerHTML = `
-          <span class="text-xs text-slate-400 w-36 shrink-0">${label}</span>
+          <span class="text-xs text-slate-400 w-32 shrink-0">${label}</span>
           <input type="text" value="${existingValues[i] || ""}" placeholder="Nama ${label}"
             class="member-name-input flex-1 rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
         `;
@@ -348,19 +348,19 @@
     }
 
     async function createRoom() {
-      if (!supabaseClient) return alert("Isi SUPABASE_ANON_KEY dulu ya!");
+      if (!supabaseClient) return alert("Konfigurasi Supabase-nya belum lengkap nih.");
 
       const hostName = document.getElementById("host-name").value.trim();
       const tz = document.getElementById("host-timezone").value;
       const inputs = Array.from(document.querySelectorAll(".member-name-input"));
 
-      if (!hostName) return alert("Nama penyelenggara wajib diisi.");
+      if (!hostName) return alert("Isi dulu nama kamu sebagai penyelenggara ya.");
 
       const members = inputs
         .map((el, idx) => (idx === 0 ? hostName : el.value.trim()))
         .filter(Boolean);
 
-      if (members.length < 2) return alert("Minimal ada 2 nama (penyelenggara + minimal 1 peserta).");
+      if (members.length < 2) return alert("Minimal harus ada 2 nama (kamu + minimal 1 peserta lain).");
 
       const unlockAt = getUnlockTimestampForTimezone(tz);
 
@@ -377,14 +377,14 @@
         .single();
 
       if (error) {
-        alert("Gagal membuat room: " + error.message);
+        alert("Gagal bikin room: " + error.message);
         return;
       }
 
       lastGeneratedToken = data.token;
       document.getElementById("generated-token").textContent = data.token;
       document.getElementById("generated-unlock-info").textContent =
-        `Auto-unlock: 01/01/2027 jam 00:01 (${tz})`;
+        `Terbuka otomatis: 01/01/2027 jam 00:01 (${tz})`;
 
       const copyBtn = document.getElementById("copy-token-btn");
       copyBtn.textContent = "Salin Token";
@@ -400,10 +400,10 @@
       try {
         await navigator.clipboard.writeText(lastGeneratedToken);
         btn.textContent = "Tersalin! ✓";
-        hint.textContent = `Token ${lastGeneratedToken} sudah disalin ke clipboard.`;
+        hint.textContent = `Token ${lastGeneratedToken} sudah tersalin.`;
       } catch (err) {
         btn.textContent = "Salin Manual";
-        hint.textContent = `Clipboard diblokir browser—silakan blok & salin token ${lastGeneratedToken} secara manual.`;
+        hint.textContent = `Browser memblokir salin otomatis—blok dan salin token ${lastGeneratedToken} secara manual ya.`;
       }
 
       setTimeout(() => {
@@ -412,13 +412,13 @@
     }
 
     async function loadRoom() {
-      if (!supabaseClient) return alert("Isi SUPABASE_ANON_KEY dulu ya!");
+      if (!supabaseClient) return alert("Konfigurasi Supabase-nya belum lengkap nih.");
 
       const token = document.getElementById("join-token").value.trim();
       const statusEl = document.getElementById("room-status");
 
       if (!/^\d{4}$/.test(token)) {
-        statusEl.textContent = "Token harus terdiri dari 4 angka (contoh: 3748).";
+        statusEl.textContent = "Token harus 4 angka ya (contoh: 3748).";
         return;
       }
 
@@ -431,7 +431,7 @@
         .single();
 
       if (error || !room) {
-        statusEl.textContent = "Token tidak ditemukan. Pastikan angkanya sudah benar.";
+        statusEl.textContent = "Token itu belum ketemu. Coba cek lagi angkanya ya.";
         return;
       }
 
@@ -439,7 +439,7 @@
       senderName = null;
       viewedMemberName = room.members[0] || null;
 
-      statusEl.textContent = `Terhubung ke party milik ${room.host_name} (${room.members.length} orang).`;
+      statusEl.textContent = `Masuk ke room ${room.host_name} (${room.members.length} orang).`;
       document.getElementById("active-room").classList.remove("hidden");
       document.getElementById("badge-token").textContent = `TOKEN: ${room.token}`;
       document.getElementById("refresh-feedback").textContent = "";
@@ -494,7 +494,7 @@
 
       btn.disabled = true;
       btn.textContent = "↻ Memuat...";
-      feedbackEl.textContent = "Mengecek jumlah & status wish terbaru...";
+      feedbackEl.textContent = "Lagi ngecek jumlah & status wish terbaru...";
 
       await refreshWishData();
       updateCountdownDisplay();
@@ -509,8 +509,8 @@
       const isUnlocked = new Date() >= new Date(currentRoom.unlock_at);
 
       feedbackEl.textContent = isUnlocked
-        ? `Diperbarui pukul ${nowTime} — wish sudah terbuka dan menampilkan data terbaru.`
-        : `Diperbarui pukul ${nowTime} — jumlah wish sudah disinkronkan (isi tetap terkunci s.d. 01/01/2027 00:01).`;
+        ? `Diperbarui jam ${nowTime} — wish sudah terbuka dan menampilkan data terbaru.`
+        : `Diperbarui jam ${nowTime} — jumlah wish sudah terbaru, isinya masih terkunci sampai 01/01/2027 00:01.`;
 
       btn.disabled = false;
       btn.textContent = "↻ Refresh Wish";
@@ -533,7 +533,7 @@
 
       document.getElementById("current-sender-label").innerHTML = senderName
         ? `Pengirim aktif: <strong class="text-amber-400">${escapeHtml(senderName)}</strong>`
-        : `Pengirim aktif: <strong class="text-slate-400">Klik namamu di daftar</strong>`;
+        : `Pengirim aktif: <strong class="text-slate-400">Klik nama kamu di daftar</strong>`;
 
       document.getElementById("current-viewed-label").innerHTML = viewedMemberName
         ? `Kotak wish terbuka: <strong class="text-white">${escapeHtml(viewedMemberName)}</strong>`
@@ -560,7 +560,7 @@
             : `${count} wish terkumpul`;
 
           return `
-            <div class="p-3.5 rounded-xl border transition ${
+            <div class="ny-card-lift p-3.5 rounded-xl border transition ${
               isViewed
                 ? "bg-slate-900 border-amber-400/70"
                 : "bg-slate-950 border-slate-800 hover:border-slate-700"
@@ -610,13 +610,13 @@
 
       if (!senderName) {
         instructionEl.innerHTML =
-          'Klik tombol <strong class="text-amber-300">Ini Nama Saya</strong> pada daftar peserta di atas terlebih dahulu untuk membuka kolom wish tiap orang.';
+          'Klik tombol <strong class="text-amber-300">Ini Nama Saya</strong> di daftar peserta dulu buat membuka kolom wish tiap orang.';
         cardsEl.innerHTML = "";
         return;
       }
 
       instructionEl.innerHTML =
-        `Menulis sebagai <strong class="text-amber-400">${escapeHtml(senderName)}</strong> — setiap orang punya kolom wish sendiri (maks. 1.000 huruf, boleh kirim berkali-kali).`;
+        `Nulis sebagai <strong class="text-amber-400">${escapeHtml(senderName)}</strong> — tiap orang punya kolom sendiri (maks. 1.000 huruf, boleh kirim berkali-kali).`;
 
       cardsEl.innerHTML = currentRoom.members
         .map((recipient, idx) => {
@@ -626,17 +626,17 @@
           const encodedRecipient = encodeURIComponent(recipient);
 
           return `
-            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-3">
+            <div class="ny-card-lift p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-3">
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <label for="${safeId}" class="text-sm font-semibold text-white">
-                    Wish untuk ${escapeHtml(recipient)}
+                    Wish buat ${escapeHtml(recipient)}
                   </label>
                   <span id="${counterId}" class="text-xs text-slate-400">0 / 1000</span>
                 </div>
                 <textarea id="${safeId}" rows="3" maxlength="1000"
                   oninput="updateCardCounter('${safeId}', '${counterId}')"
-                  placeholder="Tulis wish 2027 untuk ${escapeHtml(recipient)}..."
+                  placeholder="Tulis wish 2027 buat ${escapeHtml(recipient)}..."
                   class="w-full rounded-lg bg-slate-900 border border-slate-700 p-3 text-xs sm:text-sm focus:outline-none focus:border-amber-400"></textarea>
               </div>
 
@@ -665,7 +665,7 @@
     async function sendWishForRecipient(recipient, inputId, counterId, feedbackId) {
       if (!supabaseClient || !currentRoom) return;
       if (!senderName) {
-        alert("Klik namamu dulu pada daftar peserta ya.");
+        alert("Klik nama kamu dulu di daftar peserta ya.");
         return;
       }
 
@@ -675,7 +675,7 @@
 
       if (!message) {
         feedbackEl.className = "text-xs text-amber-300 min-h-[1rem]";
-        feedbackEl.textContent = `Isi dulu wish untuk ${recipient} ya.`;
+        feedbackEl.textContent = `Tulis dulu wish buat ${recipient} ya.`;
         return;
       }
 
@@ -687,14 +687,14 @@
 
       if (error) {
         feedbackEl.className = "text-xs text-rose-400 min-h-[1rem]";
-        feedbackEl.textContent = "Gagal mengirim: " + error.message;
+        feedbackEl.textContent = "Gagal ngirim wish: " + error.message;
         return;
       }
 
       textarea.value = "";
       updateCardCounter(inputId, counterId);
       feedbackEl.className = "text-xs text-emerald-400 min-h-[1rem]";
-      feedbackEl.textContent = `Wish untuk ${recipient} terkirim! Boleh kirim lagi kalau mau.`;
+      feedbackEl.textContent = `Wish buat ${recipient} terkirim! Kamu boleh kirim lagi kalau mau.`;
 
       await refreshWishData();
       renderRoster();
@@ -709,8 +709,8 @@
 
       document.getElementById("selected-member-wish-subtitle").textContent =
         isUnlocked
-          ? `Menampilkan wish untuk ${targetName} (${count} wish)`
-          : `${targetName} memiliki ${count} wish terkumpul`;
+          ? `Wish buat ${targetName} (${count} wish)`
+          : `${targetName} punya ${count} wish terkumpul`;
 
       const badgeEl = document.getElementById("unlock-status-badge");
       badgeEl.textContent = isUnlocked
@@ -723,10 +723,10 @@
         panelEl.innerHTML = `
           <div class="space-y-1">
             <p class="text-sm font-medium text-amber-300">
-              ${escapeHtml(targetName)} memiliki ${count} wish terkumpul
+              ${escapeHtml(targetName)} punya ${count} wish terkumpul
             </p>
             <p class="text-xs text-slate-400">
-              Isi pesan masih dirahasiakan dan akan otomatis terbuka pada 01/01/2027 jam 00:01 (${escapeHtml(currentRoom.timezone)}). Klik <strong>Refresh Wish</strong> untuk memperbarui jumlah atau mengecek status buka.
+              Isinya masih rahasia dan baru terbuka otomatis jam <strong>01/01/2027 00:01</strong> (${escapeHtml(currentRoom.timezone)}). Klik <strong>Refresh Wish</strong> buat cek jumlah terbaru atau status buka.
             </p>
           </div>
         `;
@@ -734,7 +734,7 @@
       }
 
       if (wishes.length === 0) {
-        panelEl.innerHTML = `<p class="text-xs text-slate-400">Belum ada wish untuk ${escapeHtml(targetName)}.</p>`;
+        panelEl.innerHTML = `<p class="text-xs text-slate-400">Belum ada wish buat ${escapeHtml(targetName)}.</p>`;
         return;
       }
 
