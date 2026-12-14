@@ -116,6 +116,41 @@
 
       <!-- Area Room Aktif -->
       <div id="active-room" class="hidden space-y-6">
+        <!-- Countdown Menuju 01/01/2027 00:01 -->
+        <div id="countdown-box" class="bg-gradient-to-r from-amber-500/10 via-slate-900 to-amber-500/10 border border-amber-400/30 rounded-2xl p-5 text-center space-y-3">
+          <div class="space-y-1">
+            <p class="text-[11px] uppercase tracking-widest text-amber-400 font-semibold">
+              Countdown Auto-Unlock 2027
+            </p>
+            <p id="countdown-target-label" class="text-xs text-slate-300">
+              Menuju 01/01/2027 pukul 00:01
+            </p>
+          </div>
+
+          <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
+            <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800">
+              <p id="cd-days" class="text-xl sm:text-2xl font-mono font-bold text-white">00</p>
+              <p class="text-[11px] text-slate-400">Hari</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800">
+              <p id="cd-hours" class="text-xl sm:text-2xl font-mono font-bold text-white">00</p>
+              <p class="text-[11px] text-slate-400">Jam</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800">
+              <p id="cd-minutes" class="text-xl sm:text-2xl font-mono font-bold text-white">00</p>
+              <p class="text-[11px] text-slate-400">Menit</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800">
+              <p id="cd-seconds" class="text-xl sm:text-2xl font-mono font-bold text-amber-400">00</p>
+              <p class="text-[11px] text-slate-400">Detik</p>
+            </div>
+          </div>
+
+          <p id="countdown-unlocked-banner" class="hidden text-sm font-semibold text-emerald-300">
+            Waktu 01/01/2027 00:01 sudah tiba! Semua wish di room ini sudah terbuka.
+          </p>
+        </div>
+
         <!-- Langkah 2: Tabel / Daftar Peserta -->
         <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -187,6 +222,8 @@
     let wishCountsByMember = {};
     let unlockedWishesByMember = {};
     let lastGeneratedToken = "";
+    let countdownIntervalId = null;
+    let wasUnlockedState = false;
 
     if (SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== "ISI_ANON_KEY_KAMU_DI_SINI") {
       supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -243,6 +280,70 @@
       };
       const offset = offsets[tz] || "+07:00";
       return `2027-01-01T00:01:00${offset}`;
+    }
+
+    function formatTwoDigits(num) {
+      return String(Math.max(0, num)).padStart(2, "0");
+    }
+
+    function startCountdownLoop() {
+      if (countdownIntervalId) {
+        clearInterval(countdownIntervalId);
+        countdownIntervalId = null;
+      }
+
+      if (!currentRoom) return;
+      wasUnlockedState = new Date() >= new Date(currentRoom.unlock_at);
+      updateCountdownDisplay();
+
+      countdownIntervalId = setInterval(async () => {
+        if (!currentRoom) return;
+        const isNowUnlocked = new Date() >= new Date(currentRoom.unlock_at);
+        updateCountdownDisplay();
+
+        if (isNowUnlocked && !wasUnlockedState) {
+          wasUnlockedState = true;
+          await refreshWishData();
+          renderRoster();
+          renderSelectedMemberWishPanel();
+        }
+      }, 1000);
+    }
+
+    function updateCountdownDisplay() {
+      if (!currentRoom) return;
+      const targetMs = new Date(currentRoom.unlock_at).getTime();
+      const diffMs = targetMs - Date.now();
+
+      document.getElementById("countdown-target-label").textContent =
+        `Menuju 01/01/2027 pukul 00:01 (${currentRoom.timezone})`;
+
+      const gridEl = document.getElementById("countdown-grid");
+      const bannerEl = document.getElementById("countdown-unlocked-banner");
+
+      if (diffMs <= 0) {
+        document.getElementById("cd-days").textContent = "00";
+        document.getElementById("cd-hours").textContent = "00";
+        document.getElementById("cd-minutes").textContent = "00";
+        document.getElementById("cd-seconds").textContent = "00";
+        gridEl.classList.add("opacity-50");
+        bannerEl.classList.remove("hidden");
+        return;
+      }
+
+      gridEl.classList.remove("opacity-50");
+      bannerEl.classList.add("hidden");
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = formatTwoDigits(hours);
+      document.getElementById("cd-minutes").textContent = formatTwoDigits(minutes);
+      document.getElementById("cd-seconds").textContent = formatTwoDigits(seconds);
     }
 
     async function createRoom() {
@@ -344,6 +445,7 @@
 
       await refreshWishData();
       renderAllParticipantView();
+      startCountdownLoop();
     }
 
     async function refreshWishData() {
@@ -356,7 +458,6 @@
         unlockedWishesByMember[m] = [];
       });
 
-      // Ambil jumlah wish per penerima via RPC aman (tidak membuka isi wish sebelum unlock_at)
       const { data: countsData, error: countsError } = await supabaseClient
         .rpc("get_room_wish_counts", { p_token: currentRoom.token });
 
@@ -368,7 +469,6 @@
         });
       }
 
-      // Cek apakah waktu sekarang sudah melewati unlock_at room
       const isUnlocked = new Date() >= new Date(currentRoom.unlock_at);
 
       if (isUnlocked) {
@@ -396,6 +496,7 @@
       feedbackEl.textContent = "Mengecek jumlah & status wish terbaru...";
 
       await refreshWishData();
+      updateCountdownDisplay();
       renderRoster();
       renderSelectedMemberWishPanel();
 
