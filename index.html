@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NY2027 — Secret New Year Wishes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
+  <div class="max-w-3xl mx-auto px-4 py-10">
+    <!-- Header -->
+    <header class="text-center mb-8">
+      <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-2">
+        01 Jan 2027 • 00:01 Auto-Unlock
+      </p>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">
+        NY2027 Secret Wishes
+      </h1>
+      <p class="text-slate-400 text-sm mt-2">
+        Kirim ucapan &amp; harapan 2027 rahasia untuk sirkelmu. Terbuka otomatis jam 00:01 waktu penyelenggara.
+      </p>
+    </header>
+
+    <!-- Mode Switcher -->
+    <div class="grid grid-cols-2 gap-2 bg-slate-900 p-1.5 rounded-xl border border-slate-800 mb-6">
+      <button id="tab-participant" onclick="switchMode('participant')"
+        class="py-2.5 px-4 rounded-lg text-sm font-medium bg-amber-500 text-slate-950 transition">
+        Mode Peserta
+      </button>
+      <button id="tab-host" onclick="switchMode('host')"
+        class="py-2.5 px-4 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition">
+        Mode Penyelenggara
+      </button>
+    </div>
+
+    <!-- Config Supabase Note (jika belum diisi di window/config) -->
+    <div id="config-alert" class="hidden mb-6 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm">
+      Masukkan <strong>Supabase URL</strong> dan <strong>Anon Key</strong> di bagian konfigurasi halaman ini agar bisa terhubung ke database.
+    </div>
+
+    <!-- ==================== MODE PENYELENGGARA ==================== -->
+    <section id="view-host" class="hidden space-y-6 bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
+      <div>
+        <h2 class="text-lg font-semibold text-amber-400">Buat Room Party Baru</h2>
+        <p class="text-xs text-slate-400 mt-1">
+          Nama penyelenggara otomatis masuk ke urutan #1, lalu token 4 digit unik akan dibuatkan oleh sistem.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs text-slate-300 mb-1.5">Nama Penyelenggara (Urutan #1)</label>
+          <input id="host-name" type="text" placeholder="Contoh: Asep"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2 text-sm focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1.5">Jumlah Orang Termasuk Penyelenggara</label>
+          <input id="participant-count" type="number" min="2" max="50" value="4" onchange="renderMemberInputs()"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2 text-sm focus:outline-none focus:border-amber-400" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs text-slate-300 mb-1.5">Zona Waktu Penyelenggara (Unlock 01/01/2027 00:01)</label>
+        <select id="host-timezone"
+          class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2 text-sm focus:outline-none focus:border-amber-400">
+          <option value="Asia/Jakarta">WIB (Asia/Jakarta — UTC+7)</option>
+          <option value="Asia/Makassar">WITA (Asia/Makassar — UTC+8)</option>
+          <option value="Asia/Jayapura">WIT (Asia/Jayapura — UTC+9)</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs text-slate-300 mb-2">Daftar Nama Anggota Party</label>
+        <div id="member-inputs" class="space-y-2"></div>
+      </div>
+
+      <button onclick="createRoom()"
+        class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition">
+        Generate Token 4 Digit &amp; Buat Room
+      </button>
+
+      <!-- Hasil Token -->
+      <div id="created-room-box" class="hidden p-5 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-center space-y-2">
+        <p class="text-xs uppercase tracking-wider text-emerald-300">Room Berhasil Dibuat</p>
+        <p id="generated-token" class="text-4xl font-mono font-bold tracking-[0.25em] text-white"></p>
+        <p id="generated-unlock-info" class="text-xs text-slate-300"></p>
+        <p class="text-xs text-emerald-200/80 pt-1">
+          Bagikan token 4 angka ini ke peserta party!
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== MODE PESERTA ==================== -->
+    <section id="view-participant" class="space-y-6">
+      <!-- Input Token -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="join-token" type="text" maxlength="4" placeholder="Masukkan 4 digit token (cth: 0429)"
+            class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-4 py-2.5 text-sm font-mono tracking-widest uppercase focus:outline-none focus:border-amber-400" />
+          <button onclick="loadRoom()"
+            class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition">
+            Masuk Room
+          </button>
+        </div>
+        <p id="room-status" class="text-xs text-slate-400"></p>
+      </div>
+
+      <!-- Area Room Aktif -->
+      <div id="active-room" class="hidden space-y-6">
+        <!-- Form Kirim Wish -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-amber-400">Kirim Wish 2027</h2>
+            <span id="badge-token" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 text-slate-300"></span>
+          </div>
+
+          <div>
+            <label class="block text-xs text-slate-300 mb-1.5">Pilih Penerima</label>
+            <select id="wish-recipient"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2 text-sm focus:outline-none focus:border-amber-400">
+            </select>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1.5">
+              <span>Pesan / Wish untuk 2027 (boleh kirim berkali-kali)</span>
+              <span id="char-count" class="text-slate-400">0 / 1000</span>
+            </div>
+            <textarea id="wish-text" rows="4" maxlength="1000" oninput="updateCharCount()"
+              placeholder="Tulis harapan, apresiasi, atau cerita seru buat dia di 2027..."
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3.5 text-sm focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <button onclick="sendWish()"
+            class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition">
+            Kirim Pesan Rahasia
+          </button>
+          <p id="wish-feedback" class="text-xs text-emerald-400"></p>
+        </div>
+
+        <!-- Daftar Anggota & Kotak Wish -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold">Daftar Anggota Party</h2>
+            <span id="unlock-status-badge" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-amber-300"></span>
+          </div>
+          <div id="members-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI SUPABASE (Isi SUPABASE_ANON_KEY dari Project Settings > API Keys)
+    // =========================================================================
+    const SUPABASE_URL = "https://piyjakrcmginhyooqpep.supabase.co";
+    const SUPABASE_ANON_KEY = "ISI_ANON_KEY_KAMU_DI_SINI";
+
+    let supabaseClient = null;
+    let currentRoom = null;
+
+    if (SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== "ISI_ANON_KEY_KAMU_DI_SINI") {
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    } else {
+      document.getElementById("config-alert").classList.remove("hidden");
+    }
+
+    function switchMode(mode) {
+      const isHost = mode === "host";
+      document.getElementById("view-host").classList.toggle("hidden", !isHost);
+      document.getElementById("view-participant").classList.toggle("hidden", isHost);
+
+      const tabHost = document.getElementById("tab-host");
+      const tabPart = document.getElementById("tab-participant");
+
+      tabHost.className = isHost
+        ? "py-2.5 px-4 rounded-lg text-sm font-medium bg-amber-500 text-slate-950 transition"
+        : "py-2.5 px-4 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition";
+
+      tabPart.className = !isHost
+        ? "py-2.5 px-4 rounded-lg text-sm font-medium bg-amber-500 text-slate-950 transition"
+        : "py-2.5 px-4 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition";
+    }
+
+    function renderMemberInputs() {
+      const count = Math.max(2, Math.min(50, parseInt(document.getElementById("participant-count").value || "2", 10)));
+      const container = document.getElementById("member-inputs");
+      const existingValues = Array.from(container.querySelectorAll("input")).map((el) => el.value);
+      container.innerHTML = "";
+
+      for (let i = 0; i < count; i++) {
+        const div = document.createElement("div");
+        div.className = "flex items-center gap-2";
+        const label = i === 0 ? "Penyelenggara (#1)" : `Peserta #${i + 1}`;
+        div.innerHTML = `
+          <span class="text-xs text-slate-400 w-32 shrink-0">${label}</span>
+          <input type="text" value="${existingValues[i] || ""}" placeholder="Nama ${label}"
+            class="member-name-input flex-1 rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+        `;
+        container.appendChild(div);
+      }
+    }
+
+    document.getElementById("host-name").addEventListener("input", (e) => {
+      const firstInput = document.querySelector(".member-name-input");
+      if (firstInput) firstInput.value = e.target.value;
+    });
+
+    function getUnlockTimestampForTimezone(tz) {
+      // 2027-01-01 00:01:00 sesuai offset zona waktu penyelenggara
+      const offsets = {
+        "Asia/Jakarta": "+07:00",
+        "Asia/Makassar": "+08:00",
+        "Asia/Jayapura": "+09:00",
+      };
+      const offset = offsets[tz] || "+07:00";
+      return `2027-01-01T00:01:00${offset}`;
+    }
+
+    async function createRoom() {
+      if (!supabaseClient) return alert("Isi SUPABASE_ANON_KEY dulu ya!");
+
+      const hostName = document.getElementById("host-name").value.trim();
+      const tz = document.getElementById("host-timezone").value;
+      const inputs = Array.from(document.querySelectorAll(".member-name-input"));
+
+      if (!hostName) return alert("Nama penyelenggara wajib diisi.");
+
+      const members = inputs.map((el, idx) =>
+        idx === 0 ? hostName : el.value.trim()
+      ).filter(Boolean);
+
+      if (members.length < 2) return alert("Minimal ada 2 nama (penyelenggara + minimal 1 peserta).");
+
+      const unlockAt = getUnlockTimestampForTimezone(tz);
+
+      const { data, error } = await supabaseClient
+        .from("rooms")
+        .insert({
+          host_name: hostName,
+          participant_count: members.length,
+          members,
+          timezone: tz,
+          unlock_at: unlockAt,
+        })
+        .select()
+        .single();
+
+      if (error) {
+        alert("Gagal membuat room: " + error.message);
+        return;
+      }
+
+      document.getElementById("generated-token").textContent = data.token;
+      document.getElementById("generated-unlock-info").textContent =
+        `Auto-unlock: 01/01/2027 jam 00:01 (${tz})`;
+      document.getElementById("created-room-box").classList.remove("hidden");
+    }
+
+    async function loadRoom() {
+      if (!supabaseClient) return alert("Isi SUPABASE_ANON_KEY dulu ya!");
+
+      const token = document.getElementById("join-token").value.trim();
+      const statusEl = document.getElementById("room-status");
+
+      if (!/^\d{4}$/.test(token)) {
+        statusEl.textContent = "Token harus terdiri dari 4 angka (contoh: 0429).";
+        return;
+      }
+
+      statusEl.textContent = "Mencari room...";
+
+      const { data: room, error } = await supabaseClient
+        .from("rooms")
+        .select("*")
+        .eq("token", token)
+        .single();
+
+      if (error || !room) {
+        statusEl.textContent = "Token tidak ditemukan. Pastikan angkanya sudah benar.";
+        return;
+      }
+
+      currentRoom = room;
+      statusEl.textContent = `Terhubung ke party milik ${room.host_name} (${room.members.length} orang).`;
+      document.getElementById("active-room").classList.remove("hidden");
+      document.getElementById("badge-token").textContent = `TOKEN: ${room.token}`;
+
+      const selectEl = document.getElementById("wish-recipient");
+      selectEl.innerHTML = room.members
+        .map((name, idx) => `<option value="${name}">${idx === 0 ? `${name} (Penyelenggara)` : name}</option>`)
+        .join("");
+
+      await renderMembersAndWishes();
+    }
+
+    async function renderMembersAndWishes() {
+      if (!currentRoom) return;
+
+      const now = new Date();
+      const unlockDate = new Date(currentRoom.unlock_at);
+      const isUnlocked = now >= unlockDate;
+
+      const badgeEl = document.getElementById("unlock-status-badge");
+      badgeEl.textContent = isUnlocked
+        ? "Terbuka! Wish 2027 sudah bisa dibaca"
+        : `Terkunci sampai 01/01/2027 00:01 (${currentRoom.timezone})`;
+
+      let wishes = [];
+      if (isUnlocked) {
+        const { data } = await supabaseClient
+          .from("wishes")
+          .select("*")
+          .eq("room_token", currentRoom.token)
+          .order("created_at", { ascending: true });
+        wishes = data || [];
+      }
+
+      const listEl = document.getElementById("members-list");
+      listEl.innerHTML = currentRoom.members
+        .map((name, idx) => {
+          const personWishes = wishes.filter((w) => w.recipient_name === name);
+          return `
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-medium text-sm">
+                  ${idx + 1}. ${name} ${idx === 0 ? '<span class="text-xs text-amber-400">(Penyelenggara)</span>' : ""}
+                </span>
+                <span class="text-xs text-slate-400">
+                  ${isUnlocked ? `${personWishes.length} wish` : "Rahasia sampai 00:01"}
+                </span>
+              </div>
+              ${
+                isUnlocked
+                  ? personWishes.length > 0
+                    ? `<ul class="space-y-1.5 pt-1">` +
+                      personWishes
+                        .map((w) => `<li class="text-xs text-slate-200 bg-slate-900 px-3 py-2 rounded-lg border border-slate-800/80">“${escapeHtml(w.message)}”</li>`)
+                        .join("") +
+                      `</ul>`
+                    : `<p class="text-xs text-slate-500">Belum ada wish untuk ${name}.</p>`
+                  : `<p class="text-xs text-slate-500 italic">Pesan masih dikunci otomatis hingga 01/01/2027 00:01.</p>`
+              }
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function updateCharCount() {
+      const len = document.getElementById("wish-text").value.length;
+      document.getElementById("char-count").textContent = `${len} / 1000`;
+    }
+
+    async function sendWish() {
+      if (!supabaseClient || !currentRoom) return;
+
+      const recipient = document.getElementById("wish-recipient").value;
+      const message = document.getElementById("wish-text").value.trim();
+      const feedbackEl = document.getElementById("wish-feedback");
+
+      if (!message) {
+        feedbackEl.textContent = "Tulis dulu pesannya ya!";
+        return;
+      }
+
+      const { error } = await supabaseClient.from("wishes").insert({
+        room_token: currentRoom.token,
+        recipient_name: recipient,
+        message,
+      });
+
+      if (error) {
+        feedbackEl.textContent = "Gagal mengirim: " + error.message;
+        return;
+      }
+
+      document.getElementById("wish-text").value = "";
+      updateCharCount();
+      feedbackEl.textContent = `Wish rahasia untuk ${recipient} berhasil terkirim! Boleh kirim lagi kalau mau.`;
+      await renderMembersAndWishes();
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    renderMemberInputs();
+  </script>
+</body>
+</html>
