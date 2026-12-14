@@ -1,4 +1,4 @@
-/* Tema Aurora Biru-Ungu + Bintang Jatuh Random — NY2027 Secret Wishes */
+/* Tema Aurora Biru-Ungu + Bintang Jatuh Terang — NY2027 Secret Wishes */
 body.ny-party-bg {
   background-color: #051326;
   background-image:
@@ -54,65 +54,72 @@ body.ny-party-bg::after {
   animation: nyAuroraWave 9s ease-in-out infinite alternate;
 }
 
-/* Layer & animasi bintang jatuh random */
+/* Layer & animasi bintang jatuh lebih terang dan jelas */
 .ny-shooting-stars-layer {
   position: fixed;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  z-index: 1;
+  z-index: 2;
 }
 
 body.ny-party-bg > div {
   position: relative;
-  z-index: 2;
+  z-index: 1;
 }
 
 .ny-shooting-star {
   position: absolute;
-  width: var(--star-length, 120px);
-  height: 2.5px;
+  width: var(--star-length, 145px);
+  height: 3.5px;
   border-radius: 999px;
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 1),
-    rgba(125, 211, 252, 0.8) 42%,
-    rgba(192, 132, 252, 0.35) 75%,
-    transparent
+    #ffffff 0%,
+    #e0f2fe 28%,
+    rgba(56, 189, 248, 0.95) 58%,
+    rgba(192, 132, 252, 0.55) 82%,
+    transparent 100%
   );
-  box-shadow: 0 0 12px rgba(186, 230, 253, 0.95), 0 0 22px rgba(192, 132, 252, 0.55);
+  box-shadow:
+    0 0 10px #ffffff,
+    0 0 20px rgba(125, 211, 252, 0.95),
+    0 0 32px rgba(192, 132, 252, 0.65);
   opacity: 0;
   transform: rotate(var(--star-angle, 30deg)) translate3d(0, 0, 0);
-  animation: nyShootingStarFall var(--star-duration, 1.2s) ease-out forwards;
+  animation: nyShootingStarFall var(--star-duration, 1.15s) ease-out forwards;
 }
 
 .ny-shooting-star::before {
   content: "";
   position: absolute;
-  left: -2px;
+  left: -3px;
   top: 50%;
   transform: translateY(-50%);
-  width: 7px;
-  height: 7px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: #ffffff;
-  box-shadow: 0 0 12px #e0f2fe, 0 0 24px #c084fc;
+  box-shadow:
+    0 0 10px #ffffff,
+    0 0 22px #7dd3fc,
+    0 0 34px #c084fc;
 }
 
 @keyframes nyShootingStarFall {
   0% {
     opacity: 0;
-    transform: rotate(var(--star-angle, 30deg)) translate3d(0, 0, 0) scale(0.8);
+    transform: rotate(var(--star-angle, 30deg)) translate3d(0, 0, 0) scale(0.85);
   }
-  15% {
+  12% {
     opacity: 1;
   }
-  80% {
-    opacity: 0.95;
+  78% {
+    opacity: 0.98;
   }
   100% {
     opacity: 0;
-    transform: rotate(var(--star-angle, 30deg)) translate3d(var(--star-travel-x, 260px), 0, 0) scale(1);
+    transform: rotate(var(--star-angle, 30deg)) translate3d(var(--star-travel-x, 280px), 0, 0) scale(1.04);
   }
 }
 
