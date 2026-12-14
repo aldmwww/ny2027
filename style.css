@@ -1,46 +1,59 @@
-/* Tema Biru Muda Imut & Meriah — NY2027 Secret Wishes */
+/* Tema Aurora Biru & Bintang Ramai — NY2027 Secret Wishes */
 body.ny-party-bg {
-  background-color: #09192f;
+  background-color: #051326;
   background-image:
-    radial-gradient(circle at 15% 15%, rgba(125, 211, 252, 0.28), transparent 40%),
-    radial-gradient(circle at 85% 18%, rgba(186, 230, 253, 0.24), transparent 42%),
-    radial-gradient(circle at 50% 88%, rgba(103, 232, 249, 0.16), transparent 48%),
-    linear-gradient(180deg, #0b2240 0%, #0d2b4f 52%, #08182d 100%);
+    radial-gradient(ellipse 75% 45% at 18% 18%, rgba(56, 189, 248, 0.34), transparent 62%),
+    radial-gradient(ellipse 65% 42% at 78% 16%, rgba(45, 212, 191, 0.24), transparent 60%),
+    radial-gradient(ellipse 80% 50% at 52% 42%, rgba(99, 102, 241, 0.22), transparent 68%),
+    radial-gradient(ellipse 70% 45% at 25% 82%, rgba(125, 211, 252, 0.24), transparent 64%),
+    linear-gradient(180deg, #06172e 0%, #0a2547 50%, #051224 100%);
   position: relative;
   overflow-x: hidden;
 }
 
-/* Lapisan bintang gerak pelan + percikan kembang api pastel */
+/* Lapisan bintang ramai bergerak + pita aurora lembut */
 body.ny-party-bg::before,
 body.ny-party-bg::after {
   content: "";
   position: fixed;
-  inset: -12%;
+  inset: -14%;
   pointer-events: none;
   z-index: 0;
 }
 
-/* Bintang-bintang kecil yang berkedip & bergeser pelan */
+/* Bintang lebih banyak & berkelip */
 body.ny-party-bg::before {
   background-image:
-    radial-gradient(2.5px 2.5px at 14% 20%, rgba(255, 255, 255, 0.9), transparent),
-    radial-gradient(2px 2px at 28% 58%, rgba(254, 240, 138, 0.85), transparent),
-    radial-gradient(3px 3px at 76% 24%, rgba(249, 168, 212, 0.85), transparent),
-    radial-gradient(2px 2px at 86% 66%, rgba(165, 243, 252, 0.9), transparent),
-    radial-gradient(2.5px 2.5px at 48% 14%, rgba(253, 230, 138, 0.8), transparent),
-    radial-gradient(2px 2px at 63% 78%, rgba(196, 181, 253, 0.85), transparent),
-    radial-gradient(2px 2px at 22% 84%, rgba(134, 239, 172, 0.8), transparent);
-  animation: nyStarDrift 14s ease-in-out infinite alternate;
+    radial-gradient(2px 2px at 8% 12%, rgba(255, 255, 255, 0.95), transparent),
+    radial-gradient(2.5px 2.5px at 18% 28%, rgba(186, 230, 253, 0.9), transparent),
+    radial-gradient(1.8px 1.8px at 26% 14%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(2.5px 2.5px at 34% 46%, rgba(165, 243, 252, 0.9), transparent),
+    radial-gradient(2px 2px at 42% 19%, rgba(255, 255, 255, 0.92), transparent),
+    radial-gradient(3px 3px at 54% 11%, rgba(224, 242, 254, 0.95), transparent),
+    radial-gradient(2px 2px at 61% 34%, rgba(186, 230, 253, 0.85), transparent),
+    radial-gradient(2.5px 2.5px at 72% 16%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(2px 2px at 81% 29%, rgba(165, 243, 252, 0.9), transparent),
+    radial-gradient(2.5px 2.5px at 91% 14%, rgba(255, 255, 255, 0.95), transparent),
+    radial-gradient(2px 2px at 12% 62%, rgba(186, 230, 253, 0.85), transparent),
+    radial-gradient(2.5px 2.5px at 23% 77%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.8px 1.8px at 37% 69%, rgba(224, 242, 254, 0.85), transparent),
+    radial-gradient(2.5px 2.5px at 49% 84%, rgba(165, 243, 252, 0.9), transparent),
+    radial-gradient(2px 2px at 64% 64%, rgba(255, 255, 255, 0.88), transparent),
+    radial-gradient(2.5px 2.5px at 77% 55%, rgba(186, 230, 253, 0.88), transparent),
+    radial-gradient(2px 2px at 85% 82%, rgba(255, 255, 255, 0.92), transparent),
+    radial-gradient(2.5px 2.5px at 94% 48%, rgba(165, 243, 252, 0.85), transparent),
+    radial-gradient(1.8px 1.8px at 6% 89%, rgba(224, 242, 254, 0.8), transparent),
+    radial-gradient(2px 2px at 58% 91%, rgba(255, 255, 255, 0.85), transparent);
+  animation: nyStarDrift 13s ease-in-out infinite alternate;
 }
 
-/* Efek kembang api / burst cahaya lembut berdenyut */
+/* Efek pita aurora biru-cyan bergerak pelan */
 body.ny-party-bg::after {
   background-image:
-    radial-gradient(circle at 20% 26%, rgba(251, 207, 232, 0.22) 0, rgba(251, 207, 232, 0.06) 36px, transparent 64px),
-    radial-gradient(circle at 80% 28%, rgba(254, 240, 138, 0.22) 0, rgba(254, 240, 138, 0.06) 40px, transparent 70px),
-    radial-gradient(circle at 72% 76%, rgba(165, 243, 252, 0.2) 0, rgba(165, 243, 252, 0.05) 34px, transparent 62px),
-    radial-gradient(circle at 26% 74%, rgba(196, 181, 253, 0.2) 0, rgba(196, 181, 253, 0.05) 36px, transparent 64px);
-  animation: nyFireworkPulse 4.5s ease-in-out infinite alternate;
+    radial-gradient(ellipse 55% 24% at 30% 24%, rgba(56, 189, 248, 0.22), transparent 72%),
+    radial-gradient(ellipse 60% 26% at 68% 36%, rgba(45, 212, 191, 0.16), transparent 72%),
+    radial-gradient(ellipse 58% 22% at 45% 74%, rgba(99, 102, 241, 0.18), transparent 74%);
+  animation: nyAuroraWave 9s ease-in-out infinite alternate;
 }
 
 body.ny-party-bg > div {
@@ -51,49 +64,80 @@ body.ny-party-bg > div {
 @keyframes nyStarDrift {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.7;
+    opacity: 0.78;
   }
   50% {
-    transform: translate3d(-10px, 8px, 0) scale(1.03);
+    transform: translate3d(-12px, 9px, 0) scale(1.03);
     opacity: 1;
   }
   100% {
-    transform: translate3d(10px, -8px, 0) scale(1);
-    opacity: 0.78;
+    transform: translate3d(12px, -9px, 0) scale(1);
+    opacity: 0.85;
   }
 }
 
-@keyframes nyFireworkPulse {
+@keyframes nyAuroraWave {
   0% {
-    transform: scale(0.94);
-    opacity: 0.45;
-  }
-  50% {
-    transform: scale(1.04);
-    opacity: 0.95;
-  }
-  100% {
-    transform: scale(0.98);
+    transform: translate3d(-2%, 0, 0) skewX(-2deg);
     opacity: 0.65;
   }
+  50% {
+    transform: translate3d(2%, -1.5%, 0) skewX(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-1%, 1.5%, 0) skewX(-1deg);
+    opacity: 0.75;
+  }
 }
 
-/* Glow biru-emas imut pada panel countdown */
+/* ==================== GANTI SEMUA AKSEN KUNING/AMBER JADI BIRU ==================== */
 .ny-countdown-glow {
-  border-color: rgba(125, 211, 252, 0.45) !important;
+  border-color: rgba(56, 189, 248, 0.5) !important;
+  background-image: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(12, 36, 68, 0.92), rgba(56, 189, 248, 0.14)) !important;
   animation: nySkyGlow 3s ease-in-out infinite;
 }
 
 @keyframes nySkyGlow {
   0%, 100% {
-    box-shadow: 0 0 20px rgba(125, 211, 252, 0.18), 0 0 36px rgba(254, 240, 138, 0.08);
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.2), 0 0 38px rgba(14, 165, 233, 0.12);
   }
   50% {
-    box-shadow: 0 0 28px rgba(125, 211, 252, 0.34), 0 0 44px rgba(249, 168, 212, 0.16);
+    box-shadow: 0 0 30px rgba(125, 211, 252, 0.36), 0 0 46px rgba(56, 189, 248, 0.2);
   }
 }
 
-/* Box & nama peserta dengan warna-warni pastel lucu bergantian (nth-child) */
+/* Paksa semua class amber bawaan Tailwind jadi nuansa biru */
+.text-amber-400,
+.text-amber-300,
+.text-amber-200 {
+  color: #7dd3fc !important;
+}
+
+.bg-amber-500 {
+  background-color: #0284c7 !important;
+  color: #f0f9ff !important;
+}
+
+.bg-amber-500:hover,
+.hover\:bg-amber-400:hover {
+  background-color: #38bdf8 !important;
+  color: #041324 !important;
+}
+
+.bg-amber-500\/10,
+.bg-amber-500\/20 {
+  background-color: rgba(56, 189, 248, 0.16) !important;
+}
+
+.border-amber-400\/30,
+.border-amber-400\/70,
+.border-amber-500\/30,
+.focus\:border-amber-400:focus {
+  border-color: rgba(125, 211, 252, 0.65) !important;
+}
+
+/* Box & nama peserta dengan warna-warni biru & pastel sejuk */
 #participant-roster > div {
   border-radius: 18px !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -103,57 +147,56 @@ body.ny-party-bg > div {
   transform: translateY(-3px) scale(1.01);
 }
 
-/* Kartu #1: Sky Pastel + Nama Biru Langit Cerah */
+/* Kartu #1: Biru Langit */
 #participant-roster > div:nth-child(4n + 1) {
-  background: linear-gradient(145deg, rgba(14, 41, 74, 0.92), rgba(19, 58, 99, 0.88)) !important;
+  background: linear-gradient(145deg, rgba(12, 43, 82, 0.92), rgba(17, 64, 115, 0.88)) !important;
   border-color: rgba(125, 211, 252, 0.55) !important;
 }
 #participant-roster > div:nth-child(4n + 1) p.font-medium {
   color: #bae6fd !important;
 }
 
-/* Kartu #2: Peach / Apricot Pastel + Nama Persik Lembut */
+/* Kartu #2: Cyan / Es Biru */
 #participant-roster > div:nth-child(4n + 2) {
-  background: linear-gradient(145deg, rgba(53, 33, 56, 0.9), rgba(74, 43, 62, 0.86)) !important;
-  border-color: rgba(253, 186, 116, 0.55) !important;
+  background: linear-gradient(145deg, rgba(11, 52, 77, 0.92), rgba(15, 76, 107, 0.88)) !important;
+  border-color: rgba(103, 232, 249, 0.55) !important;
 }
 #participant-roster > div:nth-child(4n + 2) p.font-medium {
-  color: #fed7aa !important;
+  color: #a5f3fc !important;
 }
 
-/* Kartu #3: Mint Pastel + Nama Mint Segar */
+/* Kartu #3: Biru Keunguan / Periwinkle Pastel */
 #participant-roster > div:nth-child(4n + 3) {
-  background: linear-gradient(145deg, rgba(16, 51, 64, 0.92), rgba(22, 71, 82, 0.88)) !important;
-  border-color: rgba(110, 231, 183, 0.55) !important;
+  background: linear-gradient(145deg, rgba(24, 39, 86, 0.92), rgba(35, 56, 118, 0.88)) !important;
+  border-color: rgba(165, 180, 252, 0.55) !important;
 }
 #participant-roster > div:nth-child(4n + 3) p.font-medium {
-  color: #a7f3d0 !important;
+  color: #c7d2fe !important;
 }
 
-/* Kartu #4: Lavender / Pink Pastel + Nama Ungu-Pink Imut */
+/* Kartu #4: Aqua / Biru Muda Lembut */
 #participant-roster > div:nth-child(4n + 4) {
-  background: linear-gradient(145deg, rgba(43, 32, 74, 0.92), rgba(63, 41, 92, 0.88)) !important;
-  border-color: rgba(249, 168, 212, 0.55) !important;
+  background: linear-gradient(145deg, rgba(10, 48, 74, 0.92), rgba(16, 70, 102, 0.88)) !important;
+  border-color: rgba(147, 197, 253, 0.55) !important;
 }
 #participant-roster > div:nth-child(4n + 4) p.font-medium {
-  color: #fbcfe8 !important;
+  color: #bfdbfe !important;
 }
 
 /* Efek angkat halus di kartu wish per orang */
 .ny-card-lift {
   border-radius: 18px !important;
-  border-color: rgba(125, 211, 252, 0.3) !important;
-  background-color: rgba(11, 32, 59, 0.86) !important;
+  border-color: rgba(125, 211, 252, 0.32) !important;
+  background-color: rgba(10, 31, 58, 0.88) !important;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .ny-card-lift:hover {
   transform: translateY(-2px);
-  border-color: rgba(186, 230, 253, 0.65) !important;
-  box-shadow: 0 12px 24px -12px rgba(125, 211, 252, 0.32);
+  border-color: rgba(186, 230, 253, 0.68) !important;
+  box-shadow: 0 12px 24px -12px rgba(56, 189, 248, 0.35);
 }
 
-/* Hormati preferensi reduced motion di perangkat */
 @media (prefers-reduced-motion: reduce) {
   body.ny-party-bg::before,
   body.ny-party-bg::after,
