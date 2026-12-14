@@ -11,7 +11,7 @@ body.ny-party-bg {
   overflow-x: hidden;
 }
 
-/* Bintang kelap-kelip statis + pita aurora biru-ungu lembut */
+/* Bintang kelap-kelip + pita aurora biru-ungu */
 body.ny-party-bg::before,
 body.ny-party-bg::after {
   content: "";
@@ -54,30 +54,36 @@ body.ny-party-bg::after {
   animation: nyAuroraWave 9s ease-in-out infinite alternate;
 }
 
-body.ny-party-bg > div {
-  position: relative;
-  z-index: 1;
-}
-
-/* Container & elemen bintang jatuh random */
+/* Layer & animasi bintang jatuh random */
 .ny-shooting-stars-layer {
   position: fixed;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  z-index: 0;
+  z-index: 1;
+}
+
+body.ny-party-bg > div {
+  position: relative;
+  z-index: 2;
 }
 
 .ny-shooting-star {
   position: absolute;
-  width: var(--star-length, 110px);
-  height: 2px;
+  width: var(--star-length, 120px);
+  height: 2.5px;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.98), rgba(125, 211, 252, 0.65) 45%, rgba(192, 132, 252, 0.25) 75%, transparent);
-  box-shadow: 0 0 10px rgba(186, 230, 253, 0.85), 0 0 18px rgba(192, 132, 252, 0.45);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 1),
+    rgba(125, 211, 252, 0.8) 42%,
+    rgba(192, 132, 252, 0.35) 75%,
+    transparent
+  );
+  box-shadow: 0 0 12px rgba(186, 230, 253, 0.95), 0 0 22px rgba(192, 132, 252, 0.55);
   opacity: 0;
-  transform: rotate(var(--star-angle, 32deg)) translate3d(0, 0, 0);
-  animation: nyShootingStarFall var(--star-duration, 1.3s) ease-out forwards;
+  transform: rotate(var(--star-angle, 30deg)) translate3d(0, 0, 0);
+  animation: nyShootingStarFall var(--star-duration, 1.2s) ease-out forwards;
 }
 
 .ny-shooting-star::before {
@@ -86,27 +92,27 @@ body.ny-party-bg > div {
   left: -2px;
   top: 50%;
   transform: translateY(-50%);
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #ffffff;
-  box-shadow: 0 0 12px #e0f2fe, 0 0 22px #c084fc;
+  box-shadow: 0 0 12px #e0f2fe, 0 0 24px #c084fc;
 }
 
 @keyframes nyShootingStarFall {
   0% {
     opacity: 0;
-    transform: rotate(var(--star-angle, 32deg)) translate3d(0, 0, 0) scale(0.8);
+    transform: rotate(var(--star-angle, 30deg)) translate3d(0, 0, 0) scale(0.8);
   }
   15% {
     opacity: 1;
   }
   80% {
-    opacity: 0.9;
+    opacity: 0.95;
   }
   100% {
     opacity: 0;
-    transform: rotate(var(--star-angle, 32deg)) translate3d(var(--star-travel-x, 260px), 0, 0) scale(1);
+    transform: rotate(var(--star-angle, 30deg)) translate3d(var(--star-travel-x, 260px), 0, 0) scale(1);
   }
 }
 
