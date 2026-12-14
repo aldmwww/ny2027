@@ -763,6 +763,54 @@
     }
 
     renderMemberInputs();
+    // =========================================================================
+    // BINTANG JATUH RANDOM DI LATAR BELAKANG AURORA
+    // =========================================================================
+    (function initRandomShootingStars() {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+
+      const layer = document.createElement("div");
+      layer.className = "ny-shooting-stars-layer";
+      layer.setAttribute("aria-hidden", "true");
+      document.body.prepend(layer);
+
+      function spawnShootingStar() {
+        const star = document.createElement("span");
+        star.className = "ny-shooting-star";
+
+        const startX = Math.random() * 85; // % lebar layar
+        const startY = Math.random() * 48; // % bagian atas layar
+        const angle = 24 + Math.random() * 18; // sudut jatuh 24° - 42°
+        const length = 80 + Math.random() * 90; // panjang ekor bintang
+        const travelX = 180 + Math.random() * 220; // jarak luncur
+        const duration = 0.95 + Math.random() * 0.85; // durasi jatuh
+
+        star.style.left = `${startX}%`;
+        star.style.top = `${startY}%`;
+        star.style.setProperty("--star-angle", `${angle}deg`);
+        star.style.setProperty("--star-length", `${length}px`);
+        star.style.setProperty("--star-travel-x", `${travelX}px`);
+        star.style.setProperty("--star-duration", `${duration}s`);
+
+        layer.appendChild(star);
+        setTimeout(() => {
+          star.remove();
+        }, duration * 1000 + 250);
+      }
+
+      // Munculkan 1 bintang pertama cepat, lalu terus acak setiap ~1,4 - 3,6 detik
+      spawnShootingStar();
+      function scheduleNext() {
+        const nextDelay = 1400 + Math.random() * 2200;
+        setTimeout(() => {
+          spawnShootingStar();
+          scheduleNext();
+        }, nextDelay);
+      }
+      scheduleNext();
+    })();
   </script>
 </body>
 </html>
