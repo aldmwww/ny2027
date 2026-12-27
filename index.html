@@ -204,6 +204,10 @@
                 class="hidden px-3.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-medium text-emerald-200 transition">
                 ⬇ Download Wish (.txt)
               </button>
+              <button id="download-wishes-png-btn" type="button" onclick="downloadSelectedMemberWishesPng()"
+                class="hidden px-3.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-xs font-medium text-sky-200 transition">
+                🖼 Download PNG
+              </button>
             </div>
           </div>
           <p id="refresh-feedback" class="text-xs text-slate-400 min-h-[1rem]"></p>
@@ -215,11 +219,11 @@
     <!-- Footer + Saweria Optional -->
     <footer class="mt-10 pt-6 border-t border-slate-800/80 text-center space-y-2">
       <p class="text-xs text-slate-400">
-        Bikin rame sirkel tahun baruan kamu bareng <span class="text-amber-300 font-medium">NY2027 Secret Wishes</span>.
+        Bikin rame sirkel tahun baruan kamu bareng. Kalau suka dengan webnya jangan lupa bantu Ale di Trakteer! <3 <span class="text-amber-300 font-medium">NY2027 Secret Wishes</span>.
       </p>
       <a href="https://trakteer.id/aleftp/tip" target="_blank" rel="noopener noreferrer"
         class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-400/25 border border-amber-400/40 text-xs font-medium text-amber-200 transition">
-        <span>Traktir Ale di Saweria agar bisa beli jajan</span>
+        <span>Traktir Ale agar bisa jajan <3</span>
         <span aria-hidden="true">↗</span>
       </a>
     </footer>
@@ -793,6 +797,131 @@
       URL.revokeObjectURL(url);
     }
 
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const paragraphs = String(text).replace(/\r\n?/g, "\n").split("\n");
+      const lines = [];
+
+      for (const para of paragraphs) {
+        const words = para.split(/\s+/).filter(Boolean);
+        if (words.length === 0) {
+          lines.push("");
+          continue;
+        }
+
+        let current = "";
+        for (const word of words) {
+          const candidate = current ? `${current} ${word}` : word;
+          if (ctx.measureText(candidate).width <= maxWidth) {
+            current = candidate;
+          } else {
+            if (current) lines.push(current);
+            current = word;
+          }
+        }
+        if (current) lines.push(current);
+      }
+
+      return lines.length ? lines : [""];
+    }
+
+    function downloadSelectedMemberWishesPng() {
+      if (!currentRoom) return;
+      const targetName = viewedMemberName || currentRoom.members[0];
+      const isUnlocked = new Date() >= new Date(currentRoom.unlock_at);
+      const wishes = unlockedWishesByMember[targetName] || [];
+
+      if (!isUnlocked) {
+        alert("Wish masih terkunci sampai 01/01/2027 00:01 ya.");
+        return;
+      }
+      if (wishes.length === 0) {
+        alert(`Belum ada wish buat ${targetName} yang bisa di-download.`);
+        return;
+      }
+
+      const width = 1080;
+      const padX = 72;
+      const contentWidth = width - padX * 2;
+
+      const measureCanvas = document.createElement("canvas");
+      const mCtx = measureCanvas.getContext("2d");
+      mCtx.font = "500 28px system-ui, -apple-system, sans-serif";
+
+      const cardGap = 24;
+      const cardPadY = 28;
+      const lineHeight = 40;
+
+      const wrappedCards = wishes.map((w, idx) => {
+        const lines = wrapCanvasText(mCtx, `#${idx + 1}  "${w.message}"`, contentWidth - 56);
+        const cardHeight = cardPadY * 2 + lines.length * lineHeight;
+        return { lines, cardHeight };
+      });
+
+      const headerHeight = 250;
+      const footerHeight = 110;
+      const cardsTotalHeight =
+        wrappedCards.reduce((sum, c) => sum + c.cardHeight, 0) +
+        Math.max(0, wrappedCards.length - 1) * cardGap;
+      const height = Math.max(1350, headerHeight + cardsTotalHeight + footerHeight + 48);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+
+      const bg = ctx.createLinearGradient(0, 0, width, height);
+      bg.addColorStop(0, "#06172e");
+      bg.addColorStop(0.55, "#11244d");
+      bg.addColorStop(1, "#071329");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.fillStyle = "#7dd3fc";
+      ctx.font = "700 22px system-ui, -apple-system, sans-serif";
+      ctx.fillText(`NY2027 SECRET WISHES  •  TOKEN ${currentRoom.token}`, padX, 88);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "800 54px system-ui, -apple-system, sans-serif";
+      ctx.fillText(`Wish buat ${targetName}`, padX, 158);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "500 24px system-ui, -apple-system, sans-serif";
+      ctx.fillText(`${wishes.length} wish • ${currentRoom.timezone}`, padX, 204);
+
+      let y = headerHeight;
+      ctx.font = "500 28px system-ui, -apple-system, sans-serif";
+
+      for (const card of wrappedCards) {
+        ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+        ctx.strokeStyle = "rgba(125, 211, 252, 0.35)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(padX, y, contentWidth, card.cardHeight, 24);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#e2e8f0";
+        card.lines.forEach((line, i) => {
+          ctx.fillText(line, padX + 28, y + cardPadY + 28 + i * lineHeight);
+        });
+
+        y += card.cardHeight + cardGap;
+      }
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "500 22px system-ui, -apple-system, sans-serif";
+      ctx.fillText("ny2027-six.vercel.app", padX, height - 48);
+
+      const safeSlug =
+        targetName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "member";
+      const link = document.createElement("a");
+      link.href = canvas.toDataURL("image/png");
+      link.download = `ny2027-wish-${currentRoom.token}-${safeSlug}.png`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
     function renderSelectedMemberWishPanel() {
       const targetName = viewedMemberName || currentRoom.members[0];
       const isUnlocked = new Date() >= new Date(currentRoom.unlock_at);
@@ -809,8 +938,11 @@
         ? "Terbuka (01/01/2027 00:01+)"
         : `Terkunci s.d. 01/01/2027 00:01 (${currentRoom.timezone})`;
 
+      const canDownload = isUnlocked && wishes.length > 0;
       const downloadBtn = document.getElementById("download-wishes-btn");
-      downloadBtn.classList.toggle("hidden", !(isUnlocked && wishes.length > 0));
+      const downloadPngBtn = document.getElementById("download-wishes-png-btn");
+      downloadBtn.classList.toggle("hidden", !canDownload);
+      downloadPngBtn.classList.toggle("hidden", !canDownload);
 
       const panelEl = document.getElementById("selected-member-wish-panel");
 
@@ -838,7 +970,7 @@
           ${wishes
             .map(
               (w, i) => `
-            <li class="text-xs sm:text-sm text-slate-100 bg-slate-900 p-3 rounded-lg border border-slate-800">
+            <li class="text-xs sm:text-sm text-slate-100 bg-slate-900 p-3 rounded-lg border border-slate-800 whitespace-pre-line">
               <span class="text-amber-400 font-semibold mr-1.5">#${i + 1}</span>
               “${escapeHtml(w.message)}”
             </li>
