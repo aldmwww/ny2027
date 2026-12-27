@@ -8,7 +8,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body class="ny-party-bg bg-slate-950 text-slate-100 min-h-screen antialiased">
+<body class="ny-party-bg bg-slate-950 text-slate-100 min-h-screen antialiased overflow-x-hidden">
   <div class="max-w-4xl mx-auto px-4 py-10">
     <!-- Header -->
     <header class="text-center mb-8">
@@ -41,40 +41,40 @@
     </div>
 
     <!-- ==================== MODE PENYELENGGARA ==================== -->
-    <section id="view-host" class="hidden space-y-6 bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
-      <div>
+    <section id="view-host" class="hidden space-y-6 bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-6 overflow-x-hidden">
+      <div class="min-w-0">
         <h2 class="text-lg font-semibold text-amber-400">Bikin Room Party Baru</h2>
         <p class="text-xs text-slate-400 mt-1">
           Kamu otomatis masuk di urutan #1. Atur nama anggota, pilih zona waktu, lalu bikin token 4 angka buat dibagikan ke peserta.
         </p>
       </div>
 
-      <div class="grid sm:grid-cols-2 gap-4">
-        <div>
+      <div class="grid sm:grid-cols-2 gap-4 min-w-0">
+        <div class="min-w-0">
           <label class="block text-xs text-slate-300 mb-1.5">Nama Kamu (Penyelenggara #1)</label>
           <input id="host-name" type="text" placeholder="Contoh: Asep"
-            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2 text-sm focus:outline-none focus:border-amber-400" />
+            class="w-full min-w-0 rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2 text-sm focus:outline-none focus:border-amber-400" />
         </div>
-        <div>
+        <div class="min-w-0">
           <label class="block text-xs text-slate-300 mb-1.5">Jumlah Orang (Termasuk Kamu)</label>
           <input id="participant-count" type="number" min="2" max="50" value="4" onchange="renderMemberInputs()"
-            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2 text-sm focus:outline-none focus:border-amber-400" />
+            class="w-full min-w-0 rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2 text-sm focus:outline-none focus:border-amber-400" />
         </div>
       </div>
 
-      <div>
+      <div class="min-w-0">
         <label class="block text-xs text-slate-300 mb-1.5">Zona Waktu Kamu (Buka 01/01/2027 jam 00:01)</label>
         <select id="host-timezone"
-          class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2 text-sm focus:outline-none focus:border-amber-400">
+          class="w-full max-w-full min-w-0 rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2 text-sm focus:outline-none focus:border-amber-400">
           <option value="Asia/Jakarta">WIB (Asia/Jakarta — UTC+7)</option>
           <option value="Asia/Makassar">WITA (Asia/Makassar — UTC+8)</option>
           <option value="Asia/Jayapura">WIT (Asia/Jayapura — UTC+9)</option>
         </select>
       </div>
 
-      <div>
+      <div class="min-w-0">
         <label class="block text-xs text-slate-300 mb-2">Daftar Nama Anggota Party</label>
-        <div id="member-inputs" class="space-y-2"></div>
+        <div id="member-inputs" class="space-y-2 min-w-0"></div>
       </div>
 
       <button id="create-room-btn" type="button" onclick="createRoom()"
@@ -101,12 +101,12 @@
     </section>
 
     <!-- ==================== MODE PESERTA ==================== -->
-    <section id="view-participant" class="space-y-6">
+    <section id="view-participant" class="space-y-6 overflow-x-hidden">
       <!-- Langkah 1: Input Token -->
-      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row gap-3">
           <input id="join-token" type="text" maxlength="4" placeholder="Masukkan 4 angka token dari Penyelenggara kamu!"
-            class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-4 py-2.5 text-sm font-mono tracking-widest uppercase focus:outline-none focus:border-amber-400" />
+            class="flex-1 min-w-0 rounded-xl bg-slate-950 border border-slate-700 px-4 py-2.5 text-sm font-mono tracking-widest uppercase focus:outline-none focus:border-amber-400" />
           <button type="button" onclick="loadRoom()"
             class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition">
             Masuk Room
@@ -153,7 +153,7 @@
         </div>
 
         <!-- Langkah 2: Daftar Peserta -->
-        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-lg font-semibold text-amber-400">Daftar Peserta Party</h2>
@@ -177,7 +177,7 @@
         </div>
 
         <!-- Langkah 3: Kolom Wish per Orang -->
-        <div id="per-person-compose-box" class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <div id="per-person-compose-box" class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
           <div>
             <h2 class="text-lg font-semibold">Kolom Wish per Orang</h2>
             <p id="compose-instruction" class="text-xs text-slate-400 mt-1">
@@ -187,8 +187,8 @@
           <div id="per-person-cards" class="grid sm:grid-cols-2 gap-4"></div>
         </div>
 
-        <!-- Langkah 4: Tampilan Wish Sesuai Nama yang Dipilih + Tombol Refresh -->
-        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <!-- Langkah 4: Tampilan Wish Sesuai Nama yang Dipilih + Tombol Refresh & Download -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-lg font-semibold">Kotak Wish Terpilih</h2>
@@ -200,6 +200,10 @@
                 class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-100 transition">
                 ↻ Refresh Wish
               </button>
+              <button id="download-wishes-btn" type="button" onclick="downloadSelectedMemberWishes()"
+                class="hidden px-3.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-medium text-emerald-200 transition">
+                ⬇ Download Wish (.txt)
+              </button>
             </div>
           </div>
           <p id="refresh-feedback" class="text-xs text-slate-400 min-h-[1rem]"></p>
@@ -207,6 +211,18 @@
         </div>
       </div>
     </section>
+
+    <!-- Footer + Saweria Optional -->
+    <footer class="mt-10 pt-6 border-t border-slate-800/80 text-center space-y-2">
+      <p class="text-xs text-slate-400">
+        Bikin rame sirkel tahun baruan kamu bareng <span class="text-amber-300 font-medium">NY2027 Secret Wishes</span>.
+      </p>
+      <a href="https://saweria.co/USERNAME_SAWERIA_KAMU" target="_blank" rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-400/25 border border-amber-400/40 text-xs font-medium text-amber-200 transition">
+        <span>Traktir Kopi / Es Kopi Susu di Saweria</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </footer>
   </div>
 
   <script>
@@ -224,6 +240,7 @@
     let unlockedWishesByMember = {};
     let lastGeneratedToken = "";
     let isCreatingRoom = false;
+    const sendingWishRecipients = new Set();
     let countdownIntervalId = null;
     let wasUnlockedState = false;
 
@@ -258,12 +275,12 @@
 
       for (let i = 0; i < count; i++) {
         const div = document.createElement("div");
-        div.className = "flex items-center gap-2";
+        div.className = "flex items-center gap-2 min-w-0";
         const label = i === 0 ? "Kamu (#1)" : `Peserta #${i + 1}`;
         div.innerHTML = `
-          <span class="text-xs text-slate-400 w-32 shrink-0">${label}</span>
+          <span class="text-xs text-slate-400 w-24 sm:w-32 shrink-0 truncate">${label}</span>
           <input type="text" value="${existingValues[i] || ""}" placeholder="Nama ${label}"
-            class="member-name-input flex-1 rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+            class="member-name-input flex-1 min-w-0 rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
         `;
         container.appendChild(div);
       }
@@ -584,8 +601,8 @@
                 : "bg-slate-950 border-slate-800 hover:border-slate-700"
             }">
               <div class="flex items-start justify-between gap-2">
-                <div>
-                  <p class="font-medium text-sm text-white">
+                <div class="min-w-0">
+                  <p class="font-medium text-sm text-white truncate">
                     ${idx + 1}. ${escapeHtml(name)}
                     ${idx === 0 ? '<span class="text-xs text-amber-400 ml-1">(Penyelenggara)</span>' : ""}
                   </p>
@@ -593,7 +610,7 @@
                 </div>
                 ${
                   isSender
-                    ? '<span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">Nama Saya</span>'
+                    ? '<span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30 shrink-0">Nama Saya</span>'
                     : ""
                 }
               </div>
@@ -641,28 +658,30 @@
           const safeId = `wish-input-${idx}`;
           const counterId = `wish-counter-${idx}`;
           const feedbackId = `wish-status-${idx}`;
+          const buttonId = `wish-send-btn-${idx}`;
           const encodedRecipient = encodeURIComponent(recipient);
+          const isSending = sendingWishRecipients.has(recipient);
 
           return `
-            <div class="ny-card-lift p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-3">
+            <div class="ny-card-lift p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-3 min-w-0">
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2">
-                  <label for="${safeId}" class="text-sm font-semibold text-white">
+                  <label for="${safeId}" class="text-sm font-semibold text-white truncate">
                     Wish buat ${escapeHtml(recipient)}
                   </label>
-                  <span id="${counterId}" class="text-xs text-slate-400">0 / 1000</span>
+                  <span id="${counterId}" class="text-xs text-slate-400 shrink-0">0 / 1000</span>
                 </div>
                 <textarea id="${safeId}" rows="3" maxlength="1000"
                   oninput="updateCardCounter('${safeId}', '${counterId}')"
                   placeholder="Tulis wish 2027 buat ${escapeHtml(recipient)}..."
-                  class="w-full rounded-lg bg-slate-900 border border-slate-700 p-3 text-xs sm:text-sm focus:outline-none focus:border-amber-400"></textarea>
+                  class="w-full min-w-0 rounded-lg bg-slate-900 border border-slate-700 p-3 text-xs sm:text-sm focus:outline-none focus:border-amber-400"></textarea>
               </div>
 
               <div class="space-y-1.5">
-                <button type="button"
-                  onclick="sendWishForRecipient(decodeURIComponent('${encodedRecipient}'), '${safeId}', '${counterId}', '${feedbackId}')"
-                  class="w-full py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm transition">
-                  Kirim Wish ke ${escapeHtml(recipient)}
+                <button id="${buttonId}" type="button" ${isSending ? "disabled" : ""}
+                  onclick="sendWishForRecipient(decodeURIComponent('${encodedRecipient}'), '${safeId}', '${counterId}', '${feedbackId}', '${buttonId}')"
+                  class="w-full py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm transition disabled:opacity-60 disabled:cursor-not-allowed">
+                  ${isSending ? "Lagi ngirim wish..." : `Kirim Wish ke ${escapeHtml(recipient)}`}
                 </button>
                 <p id="${feedbackId}" class="text-xs text-emerald-400 min-h-[1rem]"></p>
               </div>
@@ -680,15 +699,17 @@
       }
     }
 
-    async function sendWishForRecipient(recipient, inputId, counterId, feedbackId) {
+    async function sendWishForRecipient(recipient, inputId, counterId, feedbackId, buttonId) {
       if (!supabaseClient || !currentRoom) return;
       if (!senderName) {
         alert("Klik nama kamu dulu di daftar peserta ya.");
         return;
       }
+      if (sendingWishRecipients.has(recipient)) return;
 
       const textarea = document.getElementById(inputId);
       const feedbackEl = document.getElementById(feedbackId);
+      const sendBtn = document.getElementById(buttonId);
       const message = (textarea?.value || "").trim();
 
       if (!message) {
@@ -697,26 +718,79 @@
         return;
       }
 
-      const { error } = await supabaseClient.from("wishes").insert({
-        room_token: currentRoom.token,
-        recipient_name: recipient,
-        message,
-      });
+      sendingWishRecipients.add(recipient);
+      if (sendBtn) {
+        sendBtn.disabled = true;
+        sendBtn.textContent = "Lagi ngirim wish...";
+      }
+      feedbackEl.className = "text-xs text-slate-400 min-h-[1rem]";
+      feedbackEl.textContent = "Mengirim wish...";
 
-      if (error) {
-        feedbackEl.className = "text-xs text-rose-400 min-h-[1rem]";
-        feedbackEl.textContent = "Gagal ngirim wish: " + error.message;
+      try {
+        const { error } = await supabaseClient.from("wishes").insert({
+          room_token: currentRoom.token,
+          recipient_name: recipient,
+          message,
+        });
+
+        if (error) {
+          feedbackEl.className = "text-xs text-rose-400 min-h-[1rem]";
+          feedbackEl.textContent = "Gagal ngirim wish: " + error.message;
+          return;
+        }
+
+        textarea.value = "";
+        updateCardCounter(inputId, counterId);
+        feedbackEl.className = "text-xs text-emerald-400 min-h-[1rem]";
+        feedbackEl.textContent = `Wish buat ${recipient} terkirim! Kamu boleh kirim lagi kalau mau.`;
+
+        await refreshWishData();
+        renderRoster();
+        renderSelectedMemberWishPanel();
+      } finally {
+        sendingWishRecipients.delete(recipient);
+        if (sendBtn) {
+          sendBtn.disabled = false;
+          sendBtn.textContent = `Kirim Wish ke ${recipient}`;
+        }
+      }
+    }
+
+    function downloadSelectedMemberWishes() {
+      if (!currentRoom) return;
+      const targetName = viewedMemberName || currentRoom.members[0];
+      const isUnlocked = new Date() >= new Date(currentRoom.unlock_at);
+      const wishes = unlockedWishesByMember[targetName] || [];
+
+      if (!isUnlocked) {
+        alert("Wish masih terkunci sampai 01/01/2027 00:01 ya.");
+        return;
+      }
+      if (wishes.length === 0) {
+        alert(`Belum ada wish buat ${targetName} yang bisa di-download.`);
         return;
       }
 
-      textarea.value = "";
-      updateCardCounter(inputId, counterId);
-      feedbackEl.className = "text-xs text-emerald-400 min-h-[1rem]";
-      feedbackEl.textContent = `Wish buat ${recipient} terkirim! Kamu boleh kirim lagi kalau mau.`;
+      const lines = [
+        "NY2027 Secret Wishes",
+        `Token Room : ${currentRoom.token}`,
+        `Penerima   : ${targetName}`,
+        `Zona Waktu : ${currentRoom.timezone}`,
+        `Total Wish : ${wishes.length}`,
+        "========================================",
+        ...wishes.map((w, i) => `#${i + 1}. "${w.message}"`),
+      ];
 
-      await refreshWishData();
-      renderRoster();
-      renderSelectedMemberWishPanel();
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const safeSlug = targetName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "member";
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `ny2027-wish-${currentRoom.token}-${safeSlug}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
     }
 
     function renderSelectedMemberWishPanel() {
@@ -734,6 +808,9 @@
       badgeEl.textContent = isUnlocked
         ? "Terbuka (01/01/2027 00:01+)"
         : `Terkunci s.d. 01/01/2027 00:01 (${currentRoom.timezone})`;
+
+      const downloadBtn = document.getElementById("download-wishes-btn");
+      downloadBtn.classList.toggle("hidden", !(isUnlocked && wishes.length > 0));
 
       const panelEl = document.getElementById("selected-member-wish-panel");
 
@@ -819,12 +896,10 @@
         }, duration * 1000 + 250);
       }
 
-      // Munculkan 2 bintang awal agar langsung terasa suasananya
       spawnShootingStar();
       setTimeout(spawnShootingStar, 320);
 
       function scheduleNext() {
-        // Jeda lebih cepat: sekitar 0,65 - 1,5 detik
         const nextDelay = 650 + Math.random() * 850;
         setTimeout(() => {
           spawnShootingStar();
