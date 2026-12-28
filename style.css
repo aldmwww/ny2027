@@ -252,6 +252,23 @@ body.ny-party-bg > div {
   box-shadow: 0 12px 24px -12px rgba(56, 189, 248, 0.35);
 }
 
+/* Paksa modal Rules mengambang di atas aurora & bintang jatuh */
+#rules-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#rules-modal.hidden {
+  display: none !important;
+}
+
+#rules-modal:not(.hidden) {
+  display: flex !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   body.ny-party-bg::before,
   body.ny-party-bg::after,
